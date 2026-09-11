@@ -39,7 +39,7 @@ public class ValidationClass {
 
     private static void methods(String responseString) throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
-        UserClass user = mapper.readValue(responseString, UserClass.class);
+        User user = mapper.readValue(responseString, User.class);
 
         // Now you can easily use clean object-oriented code in your assertions!
         System.out.println("User Name: " + user.getName());

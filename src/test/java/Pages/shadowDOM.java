@@ -18,7 +18,7 @@ public class shadowDOM {
         driver.get("YOUR_URL_HERE");
 
 
-        /*
+        /* XPath Can't penetrate Shadow Dom so we use the CSS always
         NOTE: ALways use CSS Selectors
         // 1. Locate the Shadow Host element in the main DOM
         WebElement shadowHost = driver.findElement(By.cssSelector("#shadow-host-id"));

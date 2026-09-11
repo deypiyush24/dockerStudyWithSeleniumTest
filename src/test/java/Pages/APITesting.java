@@ -1,12 +1,10 @@
 package Pages;
 
-import Pages.PojoClass.UserClass;
+import Pages.PojoClass.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-
-import java.sql.SQLOutput;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,6 +27,8 @@ public class APITesting {
                       .then().statusCode(200).log().all()
                       .extract().response();
 
+
+
         String token = responseFromTokenURL.jsonPath().getString("AccessToken");
 
         String combineUrl = "BASEURL" + "EndpointURL";
@@ -50,7 +50,7 @@ public class APITesting {
          value.jsonPath().getString("token");
 
          ObjectMapper responseMapper = new ObjectMapper();
-         responseMapper.readValue(value.toString(),UserClass.class);
+         responseMapper.readValue(value.toString(),User.class);
 
 
 //        int toku = updatedData.jsonPath().getInt("access_token");
@@ -63,7 +63,7 @@ public class APITesting {
         Response ResponSeFromAPI = RestAssured.given().header("Authorisation", "Token").when().get(combineUrl).then().log().all().statusCode(200).extract().response();
 
         ObjectMapper mapper = new ObjectMapper();
-        UserClass completeScheme = mapper.readValue(ResponSeFromAPI.toString(),UserClass.class);
+        User completeScheme = mapper.readValue(ResponSeFromAPI.toString(),User.class);
 
     }
 }

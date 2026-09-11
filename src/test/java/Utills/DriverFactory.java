@@ -42,7 +42,7 @@ public class DriverFactory {
         driver.manage().window().maximize();
 
         // IMPORTANT: No implicit wait
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
         DriverManager.setDriver(driver);
     }
 

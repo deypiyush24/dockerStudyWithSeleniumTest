@@ -17,7 +17,6 @@ Scenario: Successful user registration
  */
 
 
-
 //    List<Map<String,String>> rows = datatable.asMaps(String.class,String.class);
 
 //

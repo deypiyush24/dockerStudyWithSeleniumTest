@@ -4,6 +4,8 @@ import org.openqa.selenium.WebDriver;
 
 public class DriverManager {
 
+
+    // Thread Safety
     private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     // Set driver

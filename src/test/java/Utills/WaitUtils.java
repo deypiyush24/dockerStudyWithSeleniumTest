@@ -34,6 +34,10 @@ public class WaitUtils {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
+    static void main() {
+
+    }
+
     // Wait for invisibility
     public boolean waitForInvisibility(By locator) {
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
@@ -66,5 +70,7 @@ public class WaitUtils {
 
         throw new RuntimeException("Failed to click element after " + maxAttempts + " attempts");
     }
+
+
 
 }
