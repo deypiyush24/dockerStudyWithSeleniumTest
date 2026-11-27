@@ -1,6 +1,5 @@
 package Pages.Questions;
 import io.cucumber.java.en.Then;
-import org.openqa.selenium.WebDriver;
 
 import java.util.*;
 

@@ -21,7 +21,6 @@ public class APITesting {
         String tokenURL ="PiyushURL";
 
 
-
       Response responseFromTokenURL =
               RestAssured.given().formParams(formParameters).when().post(tokenURL)
                       .then().statusCode(200).log().all()
@@ -40,7 +39,6 @@ public class APITesting {
 
 
         String bearerToken = String.format("Bearer %s",token);
-
 
 //        Response updatedData = RestAssured.given().header("Authorization",bearerToken).when().post(combineUrl).then().log().all().statusCode(201).extract().response();
 

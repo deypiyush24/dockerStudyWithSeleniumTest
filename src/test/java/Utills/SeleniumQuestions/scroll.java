@@ -26,45 +26,43 @@ public class scroll {
         scrollTool.executeScript("window.scrollTo(0, document.body.scrollHeight)");
     }
 
-
-}
-
-
-static void InfinteScroll(WebDriver driver) {
-    JavascriptExecutor scrollTool = (JavascriptExecutor) driver;
+    static void InfinteScroll(WebDriver driver) {
+        JavascriptExecutor scrollTool = (JavascriptExecutor) driver;
 
 // 2. Get the starting height of the page
-    long lastHeight = (long) scrollTool.executeScript("return document.body.scrollHeight");
-    boolean scrollingRequired = true;
+        long lastHeight = (long) scrollTool.executeScript("return document.body.scrollHeight");
+        boolean scrollingRequired = true;
 // 3. Start a loop that will keep running until we break it
-    while (scrollingRequired) {
+        while (scrollingRequired) {
 
-        // 4. Scroll all the way to the current bottom of the page
-        scrollTool.executeScript("window.scrollTo(0, document.body.scrollHeight);");
+            // 4. Scroll all the way to the current bottom of the page
+            scrollTool.executeScript("window.scrollTo(0, document.body.scrollHeight);");
 
-        // 5. Wait a few seconds for the new items to load (you will need to handle the exception)
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+            // 5. Wait a few seconds for the new items to load (you will need to handle the exception)
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
 
-        // 6. Get the new height of the page after waiting
-        long newHeight = (long) scrollTool.executeScript("return document.body.scrollHeight");
+            // 6. Get the new height of the page after waiting
+            long newHeight = (long) scrollTool.executeScript("return document.body.scrollHeight");
 
-        // 7. If the height is exactly the same, nothing new loaded. We are at the end!
-        if (newHeight == lastHeight) {
-            scrollingRequired = false;
+            // 7. If the height is exactly the same, nothing new loaded. We are at the end!
+            if (newHeight == lastHeight) {
+                scrollingRequired = false;
 //            break; // Stop the loop
+            } else {
+                lastHeight = newHeight;
+                scrollingRequired = true;
+
+            }
+            // 8. Otherwise, update our record of the height and loop again
+
         }
-
-        else
-        {
-            lastHeight = newHeight;
-            scrollingRequired = true;
-
-        }
-        // 8. Otherwise, update our record of the height and loop again
-
     }
+
+
 }
+
+

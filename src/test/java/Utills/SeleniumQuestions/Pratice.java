@@ -1,23 +1,42 @@
 package Utills.SeleniumQuestions;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Wait;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.List;
+
 public class Pratice {
 
     static void main() {
 
-//        List<String> values = List.of("Ramesh","Suresh","Maesh","Piyu");
-//        values.forEach(s -> {
-//            if(s.length()> 3)
-//            {
-//                System.out.println("This is name :" + s);
-//            }
-//
-//        });
 
-        String text = "Galaxy S26 Ultra 5G";
+        WebDriver driver = new ChromeDriver();
+        Wait<WebDriver> wait = new WebDriverWait(driver, Duration.ofSeconds(3));
 
-        String xpath = String.format("//h2[contains(@aria-label,'%s')]/ancestor::div[contains(@class,'a-spacing-top-small')]/descendant::span[@class='a-price']/span[@class='a-offscreen']",text);
+        String xpath = "//div[@id ='nav-al-wishlist']//ul//a";
 
-        System.out.println(xpath);
+        List<WebElement> webElementList = driver.findElements(By.xpath(xpath));
+        webElementList.getFirst();
+        wait.until(ExpectedConditions.visibilityOf(webElementList.getFirst()));
+        List<WebElement> y = wait.until(ExpectedConditions.visibilityOfAllElements(webElementList));
+
+     for(WebElement eachWeb : webElementList)
+     {
+         System.out.println(eachWeb.getText());
+     }
+        WebElement x = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
+
+
+
+
+
+
 
 
 

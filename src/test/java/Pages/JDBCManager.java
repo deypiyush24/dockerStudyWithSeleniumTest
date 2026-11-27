@@ -44,7 +44,6 @@ public class JDBCManager {
 
         public boolean isUserVerified(String userEmail) {
             String sql = "SELECT is_verified FROM users WHERE email = ?";
-
             // Get connection from ThreadLocal JDBC manager
             Connection conn = JDBCManager.getConnection();
 

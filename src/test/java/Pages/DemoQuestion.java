@@ -9,7 +9,6 @@ public class DemoQuestion {
    static void main(String[] args) {
 
 
-
     }
 
     private static void missingNumber(int[] array) {

@@ -28,16 +28,7 @@ public class demo {
         webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(searchBox));
         driver2.findElement(searchBox).sendKeys("iphone");
         driver2.findElement(By.id("nav-search-submit-button")).click();
-
         final String xpath = "//div[@data-cy ='title-recipe']//h2";
-
-
-
-
-
-
-
-
         driver2.quit();
 
 

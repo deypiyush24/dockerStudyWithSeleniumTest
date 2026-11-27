@@ -28,13 +28,7 @@ public class ValidationClass {
             ]
         }
         """;
-
         methods(responseString);
-
-
-
-
-
     }
 
     private static void methods(String responseString) throws JsonProcessingException {

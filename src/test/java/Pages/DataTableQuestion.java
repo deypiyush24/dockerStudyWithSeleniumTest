@@ -8,6 +8,13 @@ import java.util.Map;
 public class DataTableQuestion
 {
 
+
+    static void main() {
+
+        // List<Map<String,String>> rowsOfTheList = dataTable.asMap(String.class, String.class);
+
+    }
+
 /*
 Scenario: Successful user registration
   Given the user enters the following details:

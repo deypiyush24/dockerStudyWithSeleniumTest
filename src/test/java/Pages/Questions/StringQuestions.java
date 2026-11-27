@@ -1,18 +1,16 @@
 package Pages.Questions;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Wait;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 import java.util.*;
 
 public class StringQuestions {
 
 
     static void main() {
+
+        System.out.println("Hello World");
+
+
+
 
 
         // Anagram means Frequency of the letters is Same
@@ -101,9 +99,10 @@ strs[i] consists of only lowercase English letters if it is non-empty.*/
       /*
          String[]  stringArray = {"flower","flow","flight"}
       longestPreFixThatMatch(stringArray); */
-
-      String[]  stringArray = {"flower","flow","flowht"};
-      LongestPrefix(stringArray);
+//
+//      String[]  stringArray = {"flower","flow","flowht"};
+//      LongestPrefix(stringArray);
+//        HashMap<String,List<String>> map = new HashMap<>();
 
 
     }
@@ -421,6 +420,11 @@ String value ="geeksforgeeks";
             list.add(eachString);
 
         }
+
+        TreeSet<Integer> setValue = new TreeSet(map.values());
+
+
+
         for (ArrayList<String> eachList : map.values()) {
             System.out.println(eachList);
         }
@@ -536,4 +540,96 @@ String value ="geeksforgeeks";
 
 
     }
+
+
+    public static void SecondFrequencyLetter()
+    {
+        String input ="geeksforgeeks";
+        HashMap<Character,Integer> map = new HashMap<>();
+        input.chars().mapToObj( c -> (char) c).forEach(eachChar -> map.merge(eachChar,1,Integer::sum));
+
+        ArrayList<Integer> mapValues =  new ArrayList<>();
+        map.values().forEach(e -> mapValues.add(e));
+        Collections.sort(mapValues);
+
+        int maxValue = Integer.MIN_VALUE;
+        for(Integer eachValue : map.values() )
+        {maxValue = Integer.max(maxValue,eachValue);
+        }
+        int secondMaxValue = Integer.MIN_VALUE;
+        for(Integer eachValue : map.values() )
+        {
+            if(eachValue <maxValue && eachValue > secondMaxValue)
+            {
+                secondMaxValue = eachValue;
+            }
+        }
+        System.out.println(secondMaxValue);
+
+        for(Map.Entry<Character,Integer> entry : map.entrySet())
+        {
+
+            if(entry.getValue() == secondMaxValue)
+            {
+                System.out.println(entry.getKey());
+            }
+        }
+
+    }
+
+    public static void longestPrefix() {
+        String[] input = {"flower","flow","floght"};
+        ArrayList<Integer> list = new ArrayList<>();
+        Arrays.stream(input).forEach( c -> list.add(c.length()));
+        Collections.sort(list);
+        System.out.println(list.getFirst());
+        String firstValue = input[0];
+        for(int i=list.get(0) ; i >=0 ; i--)
+        {
+            String subString = firstValue.substring(0,i);
+
+            boolean value = Arrays.stream(input).allMatch(eachValue -> eachValue.startsWith(subString));
+
+            if(value)
+            {
+                System.out.println(subString);
+                break;
+            }
+
+        }
+
+
+    }
+
+    public static void SaveQueryParams() {
+
+        String[] querys = {"https://www.disneyplus.com/search?query=frozen&sort=recent",
+                "https://www.disneyplus.com/search?query=frozen&sort=recent"};
+        Map<String, String> queryParams = new HashMap<>();
+        for( String eachURL : querys)
+        {
+            if(eachURL.contains("?"))
+            {
+                int index = eachURL.indexOf("?");
+                String eachQuery = eachURL.substring(index+1);
+                String[] querypairs = eachQuery.split("&");
+                Arrays.stream(querypairs).forEach( eachPair ->
+                {
+                    String key = eachPair.split("=")[0];
+                    String value = eachPair.split("=")[1];
+                    queryParams.put(key,value);
+
+                });
+
+            }
+
+        }
+
+        System.out.println(queryParams);
+
+
+    }
+
+
+
 }

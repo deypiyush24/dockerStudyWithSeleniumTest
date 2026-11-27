@@ -106,7 +106,8 @@ public class HighestNumber
 
         System.out.println(secondHighestNumber);
     }
-    private static void findTheMaximumValueFromIntegerArrayMethod2(int[] uniqueArray) {
+    private static void findTheMaximumValueFromIntegerArrayMethod2(int[] uniqueArray)
+    {
         Integer[] object = Arrays.stream(uniqueArray).boxed().toArray(Integer[]::new);
 
         List<Integer> list = new ArrayList<>(Arrays.asList(object));
