@@ -168,6 +168,35 @@ strs[i] consists of only lowercase English letters if it is non-empty.*/
         }
     }
 
+
+
+    public void getTheMaximum()
+    {
+        int[] input = {3,5,10,11,0,3};
+
+        // Remove Duplicate and Sort
+        int maximumValue = Integer.MIN_VALUE;
+
+        for(int eachValue :input )
+        {
+            maximumValue = Integer.max(eachValue,maximumValue);
+        }
+
+        int seconMaximum = Integer.MIN_VALUE;
+
+        for(int eachValue :input )
+        {
+            if(eachValue < maximumValue && eachValue > seconMaximum)
+            {
+                seconMaximum = eachValue;
+            }
+
+        }
+        System.out.println(seconMaximum);
+
+    }
+    }
+
     private static int getShortestStringLength(String[] stringArray) {
         int shortestStringLength =Integer.MAX_VALUE;
         for(int i = 1; i< stringArray.length; i++) {
@@ -243,6 +272,7 @@ Explanation: The answer is "abc", with the length of 3. Note that "bca" and "cab
                 builder.append(eachChar);
                 count--;
             }
+
 
         }
 

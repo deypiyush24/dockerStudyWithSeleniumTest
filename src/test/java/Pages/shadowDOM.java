@@ -14,6 +14,10 @@ public class shadowDOM {
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
 
+
+
+
+
         // Navigate to your target page
         driver.get("YOUR_URL_HERE");
 
@@ -33,6 +37,8 @@ public class shadowDOM {
         targetElement.sendKeys("Automating Shadow DOM!");
 
          */
+
+
 
 
         Wait<WebDriver> wait = new WebDriverWait(driver,Duration.ofSeconds(10));

@@ -27,26 +27,71 @@ public class longestSubStringwithoutRepeatingCharacter {
          */
 
 //        String str = "abcabcbb";
-        String str = "pwwkew";
+//        String str = "pwwkew";
+//
+//        for(int i=0;i < str.length();i++) {
+//            //
+//
+//            for(int j=i;j < str.length();j++)
+//            {
+//                String substring = str.substring(j,i+1);
+//                HashMap<Character,Integer> map = new HashMap<>();
+//                for(char c :  substring.toCharArray()){
+//                    map.merge(c,1,Integer::sum);
+//                }
+//
+//            }
+//
+//        }
 
-        for(int i=0;i < str.length();i++) {
-            //
+        String input1 = "Piyush is good";
+        String [] strArray = input1.split("");
 
-            for(int j=i;j < str.length();j++)
+        Arrays.stream(strArray).forEach(str -> System.out.println(str));
+
+        String input = "Java is Good";
+        // Remove Duplicates
+        String [] strArry = input.trim().toLowerCase().split(" ");
+        StringBuilder sb = new StringBuilder();
+        for ( String eachValue : strArry)
+        {
+            LinkedHashMap<Character, Integer> map = new LinkedHashMap();
+            StringBuilder inside = new StringBuilder();
+            char[] charArry = eachValue.toCharArray();
+
+            for(char c : charArry)
             {
-                String substring = str.substring(j,i+1);
-                HashMap<Character,Integer> map = new HashMap<>();
-                for(char c :  substring.toCharArray()){
-                    map.merge(c,1,Integer::sum);
-                }
-
+                map.merge(c,1,Integer::sum);
             }
+
+            for ( Map.Entry<Character, Integer> entry : map.entrySet())
+            {
+                if(entry.getValue() == 1)
+                {
+                    inside.append(entry.getKey());
+                }
+            }
+
+            sb.append(inside.reverse()).append(" ");
+
 
         }
 
+        System.out.println(sb.toString());
 
+        int[] input2 = {3,5,7,1,0,3};
 
+        // Remove Duplicate and Sort
 
+        Set<Integer> sortANdRemoveDuplicate = new TreeSet<>();
+
+        Arrays.stream(input2).forEach( eachValue -> sortANdRemoveDuplicate.add(eachValue));
+
+        System.out.println(sortANdRemoveDuplicate);
+
+        Arrays.sort(input2);
+
+        System.out.println(Arrays.toString(input2));
 
     }
 }
